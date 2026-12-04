@@ -61,6 +61,11 @@ docs_url: ${yamlStr(s.docs.url)}
 theme_key: ${yamlStr(s.theme.themeKey)}
 scheme_key: ${yamlStr(s.theme.schemeKey)}
 
+# The suite launcher (docs/_includes/apps-menu.html reads this list). Generated
+# from site.config.js, which fetch-family.mjs keeps in step with govstruct.
+apps:
+${(s.apps || []).map((a) => `  - name: ${yamlStr(a.name)}\n    url: ${yamlStr(a.url)}\n    blurb: ${yamlStr(a.blurb)}`).join('\n')}
+
 markdown: kramdown
 highlighter: rouge
 permalink: pretty

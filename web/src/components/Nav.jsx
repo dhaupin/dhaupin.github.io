@@ -4,6 +4,7 @@ import { NAV_ITEMS } from './navItems.js'
 import site from '../site.js'
 import ThemeSwitch from './ThemeSwitch.jsx'
 import SchemeSwitch from './SchemeSwitch.jsx'
+import AppsMenu from './AppsMenu.jsx'
 
 /**
  * The app shell (vant-dashboard shape): a fixed header and ONE slide-out
@@ -58,6 +59,7 @@ export default function Nav() {
                       ? { target: '_blank', rel: 'noreferrer' } : {})}>{item.label}</a>
               ))}
             </div>
+            <AppsMenu />
             <button
               className="nav-burger"
               aria-label={open ? 'Close menu' : 'Open menu'}
