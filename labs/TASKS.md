@@ -234,3 +234,12 @@ node-build: definition not found: 22
 ---
 
 
+
+## 2026-12-02 - coreforge 1.1.4 + the family suite launcher
+
+- Bumped `coreforge` 1.0.0 -> 1.1.4; `npm run check` green against the 1.1.4 gates (frontmatter/links/style/language/brand/theme/pins).
+- Added the shell's apps menu (the suite launcher, 1.1.2+) to both halves: `docs/_includes/apps-menu.html` + the `{% include %}` in `docs/_layouts/default.html`; `web/src/components/AppsMenu.jsx` + the `<AppsMenu />` slot in `web/src/components/Nav.jsx`; the order rules in both stylesheets.
+- `scripts/fetch-family.mjs` maps govstruct's `registry.v1.json` to the `apps` block in `site.config.js`; the vendored registry is `docs/_data/family.registry.json`; `npm run family:check` is part of `npm run check`.
+- `scripts/sync.mjs` fans `apps` into `docs/_config.yml`, so the Jekyll include reads `site.apps`.
+- Registered the repo in the family: railyard `family.add` (`dhaupin-github-io`, order 0, role product, section open-source) + compliance; `railyard family sync` wrote the govstruct workspace; govstruct `registry --write` now serves 28 members; the govstruct member-count tests moved 27 -> 28.
+- Receipts: hub `npm run check` PASS, web build 9 pages / 0 audit failures, railyard `node --test` 51 pass, govstruct `npm test` green.

@@ -56,8 +56,8 @@ Because the Pages root directory is `web/`, the builder reads `web/.nvmrc` (Node
 - **The docs lane** - `dhaupin/freestruct/.github/workflows/docs-lane.yml`, the one reusable docs build. This repo is a thin caller: it owns the trigger, permissions, concurrency, and input pins only.
 - **prestruct** - the build-time prerender for the portfolio (`web/`). Config at `web/ssr.config.js`, an adapter over `site.config.js`.
 - **Pagefind** - the family search index, built after freestruct, loaded as `<baseurl>/pagefind/pagefind.js`.
-- **coreforge** - the rig this tree follows (the `web/` + `docs/` + `site.config.js` shape). Reference, not a dependency.
-- **govstruct** - the family roster source (the system of record for the projects index, keyed on `role`). Not served live yet; until it is, the v1 bridge reads the interim master list in `dhaupin/creadev`'s `src/data/projects.js` (private repo, authenticated fetch; see `labs/prd.md` section 7).
+- **coreforge** - the rig this tree follows (the `web/` + `docs/` + `site.config.js` shape), pinned as a devDependency at 1.1.4 for the docs/language/brand/theme gates. The apps menu (the suite launcher) is the 1.1.2+ shell surface; `scripts/fetch-family.mjs` keeps its `apps` list in step with govstruct.
+- **govstruct** - the family roster source (the system of record, keyed on `role`). Its `registry.v1.json` feeds the header apps menu (the docs-sites index) through `scripts/fetch-family.mjs`, vendored at `docs/_data/family.registry.json`. The projects page still bridges the interim master list in `dhaupin/creadev`'s `src/data/projects.js` (private repo, authenticated fetch; see `labs/prd.md` section 7).
 
 ## Common commands
 
@@ -65,6 +65,9 @@ Because the Pages root directory is `web/`, the builder reads `web/.nvmrc` (Node
 # derived surfaces (both halves): docs/_config.yml, docs/freestruct.config.yml,
 # docs/_data/family.yml, the CNAME pair, web/public/robots.txt + site.webmanifest
 npm run sync && npm run sync:check     # --check refuses drift (a hand edit is a failure)
+
+# the suite launcher: govstruct registry -> site.config.js apps (the docs-sites index)
+npm run family && npm run family:check  # family:check is offline against the vendored registry
 
 # docs half (Ruby + Jekyll). Ruby is installed system-wide on this box.
 # Install gems OUTSIDE docs/: the docs gates walk the filesystem (they skip
