@@ -13,7 +13,7 @@
     "node": ">=20"
   },
   "devDependencies": {
-    "coreforge": "1.0.0",
+    "coreforge": "^1.1.4",
     "freestruct": "1.4.1",
     "pagefind": "1.5.2"
   },
@@ -22,10 +22,12 @@
     "sync:check": "node scripts/sync.mjs --check",
     "projects": "node scripts/fetch-projects.mjs",
     "projects:check": "node scripts/fetch-projects.mjs --check",
+    "family": "node scripts/fetch-family.mjs --source https://govstruct.creadev.org/registry.v1.json --vendored docs/_data/family.registry.json",
+    "family:check": "node scripts/fetch-family.mjs --source docs/_data/family.registry.json --check",
     "build": "bash scripts/build.sh",
     "lint:docs": "node node_modules/coreforge/lib/gates/check-docs-frontmatter.cjs && node node_modules/coreforge/lib/gates/check-docs-links.cjs && node node_modules/coreforge/lib/gates/check-docs-style.cjs",
     "lint:language": "node node_modules/coreforge/lib/gates/check-language.cjs",
     "lint:gates": "node node_modules/coreforge/lib/gates/check-brand-census.mjs && node node_modules/coreforge/lib/gates/check-theme-parity.cjs && node node_modules/coreforge/lib/check-prestruct-pins.cjs && node scripts/check-nvmrc.mjs",
-    "check": "npm run sync:check && npm run lint:docs && npm run lint:language && npm run lint:gates"
+    "check": "npm run sync:check && npm run family:check && npm run lint:docs && npm run lint:language && npm run lint:gates"
   }
 }

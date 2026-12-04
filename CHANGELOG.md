@@ -6,6 +6,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+### 2026-12-02 - coreforge 1.1.4, the family suite launcher, and the govstruct bridge
+
+Adopted coreforge 1.1.4 (devDependency) and added the 1.1.2+ apps menu (the suite launcher) to both halves: `docs/_includes/apps-menu.html` in the docs header and `web/src/components/AppsMenu.jsx` in the portfolio nav. The list is the family roster, generated from govstruct's `registry.v1.json` by `scripts/fetch-family.mjs` (vendored at `docs/_data/family.registry.json`, `--check` in `npm run check`). Registered the repo as the `dhaupin-github-io` family member in railyard's canonical roster (order 0, role product, section open-source), which `railyard family sync` and govstruct's registry now carry.
+
 ### 2026-11-17 - the staging flow (preview branch, ff-sync, CI coverage)
 
 Adopted the family staging flow: push to `staging` first for a Cloudflare Pages preview, then promote to `main`.
