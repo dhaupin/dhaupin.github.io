@@ -55,7 +55,7 @@ jobs:
 
       # Pins never float: every `uses:` names a 40-hex SHA.
       - name: Action pins
-        run: node node_modules/coreforge/lib/check-action-pins.cjs
+        run: node node_modules/coreforge/lib/check-action-pins.cjs .github/workflows
 
       # Workflow YAML parse + the shell invariants (the birth gate).
       - name: Birth gate
